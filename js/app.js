@@ -345,5 +345,12 @@ $("install").addEventListener("click", async () => {
   $("install").hidden = true;
 });
 addEventListener("appinstalled", () => ($("install").hidden = true));
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+// لما تنحفظ كل الملفات على الجهاز، بيبيّن إنه جاهز بدون نت
+if ("serviceWorker" in navigator)
+  navigator.serviceWorker
+    .register("./sw.js")
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => caches.match("./data/content.json"))
+    .then((c) => ($("net").hidden = !c))
+    .catch(() => {});
 navigator.storage?.persist?.();

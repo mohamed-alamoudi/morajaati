@@ -359,3 +359,6 @@ nav button[aria-current="page"] {
   color: #ffd52e;
   border-color: #17150e;
 }
+.top #net {
+  font-size: 14px;
+}

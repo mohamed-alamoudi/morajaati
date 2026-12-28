@@ -1,5 +1,5 @@
 // يخلّي التطبيق يفتح بدون نت
-const CACHE = "morajaati-v1";
+const CACHE = "morajaati-v2";
 const FILES = [
   "./",
   "css/style.css",
