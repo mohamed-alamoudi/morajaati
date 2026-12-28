@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>مراجعتي للفاينل</title>
+    <meta name="description" content="تطبيق مراجعة للفاينل: شروحات ومصطلحات واختبارات" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffd52e" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <section id="home">
+        <div class="top">
+          <h1>مراجعتي للفاينل</h1>
+          <p id="say">بحمّل دراستك…</p>
+          <button id="install" hidden>ثبّت التطبيق</button>
+        </div>
+        <h2>وين وصلت</h2>
+        <div id="prog"></div>
+        <h2>كم باقي لكل امتحان</h2>
+        <div id="exams"></div>
+        <h2>المراجعات</h2>
+        <p class="soft" style="margin-bottom: 12px">بطاقات بأهم النقاط، واللي طلبت تركيز عليه، واللي غلطت فيه.</p>
+        <div id="rev" class="pick"></div>
+      </section>
+      <section id="page" hidden></section>
+    </main>
+    <nav>
+      <button data-v="home" aria-current="page">الرئيسية</button><button data-v="quiz">اختبار</button
+      ><button data-v="lesson">الشروحات</button><button data-v="term">المصطلحات</button>
+    </nav>
+    <div id="msg" role="status" hidden></div>
+  </body>
+</html>

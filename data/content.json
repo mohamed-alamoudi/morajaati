@@ -1,0 +1,1099 @@
+{
+ "plan": {
+  "done": {
+   "db": 0,
+   "se": 0,
+   "web": 0
+  },
+  "total": {
+   "db": 9,
+   "se": 8,
+   "web": 3
+  }
+ },
+ "blocks": [
+  {
+   "added": "2026-12-28",
+   "course": "db",
+   "day": 1,
+   "points": [
+    {
+     "ar": "معلومات الشركات (مبيعات، محاسبة، موارد بشرية، تصنيع)، البنوك، الجامعات، الطيران، الاتصالات، مواقع الويب، وأنظمة الخرائط.",
+     "en": "Enterprise information (sales, accounting, human resources, manufacturing), banking and finance, universities, airlines, telecommunication, web-based services, navigation systems.",
+     "ex": "لما تسجل مادة بالجامعة، النظام بيشوف الشعب المتاحة، وبيضيفها لجدولك.",
+     "exam": "Universities use databases for registration and grades.",
+     "examAr": "الجامعات بتستخدم قواعد البيانات للتسجيل والعلامات.",
+     "h": "Database applications",
+     "simple": "أي مكان فيه معلومات كتير لازم تترتب، فيه قاعدة بيانات."
+    },
+    {
+     "ar": "البيانات مخزّنة بأكتر من ملف، فبتتكرر نفس المعلومة.",
+     "en": "Data is stored in multiple file formats, resulting in duplication of information in different files.",
+     "ex": "رقم الزبون بملف المبيعات وبملف المحاسبة (redundancy). غيّرته بواحد ونسيت الثاني (inconsistency).",
+     "exam": "Redundancy can lead to inconsistency.",
+     "examAr": "التكرار ممكن يسبب تضارب.",
+     "h": "Data redundancy and inconsistency",
+     "simple": "Redundancy: نفس المعلومة مكررة. Inconsistency: النسخ المكررة صارت مختلفة عن بعض.",
+     "warn": "لا تخلط بينهم: redundancy تكرار، و inconsistency تضارب."
+    },
+    {
+     "ar": "لازم نكتب برنامج جديد لكل مهمة جديدة، والبيانات موزعة بملفات وأشكال مختلفة.",
+     "en": "We need to write a new program to carry out each new task. Data is in multiple files and formats.",
+     "ex": "المدير بده أسماء زباين غزة بس: بالملفات بتكتب برنامج، وبقاعدة البيانات سطر SQL.",
+     "h": "Difficulty in accessing data, and data isolation",
+     "simple": "بدون قاعدة بيانات، كل سؤال جديد بده برنامج جديد."
+    },
+    {
+     "ar": "القيود بتضيع جوا كود البرنامج بدل ما تكون مكتوبة بوضوح.",
+     "en": "Integrity constraints (e.g., account balance > 0) become buried in program code rather than being stated explicitly.",
+     "ex": "رصيد الحساب لازم يكون أكبر من صفر.",
+     "exam": "Integrity constraints are hard to add or change in file systems.",
+     "examAr": "صعب نضيف أو نغيّر القيود بأنظمة الملفات.",
+     "h": "Integrity problems",
+     "simple": "Integrity constraint يعني قاعدة لازم البيانات تلتزم فيها."
+    },
+    {
+     "ar": "لو صار عطل بالنص، ممكن ينعمل جزء من التعديل بس. التحويل لازم يكتمل كله أو ما يصير أبداً.",
+     "en": "Failures may leave the database in an inconsistent state with partial updates carried out. A transfer of funds should either complete or not happen at all.",
+     "ex": "تحويل 100 من A لـ B: لو انقطعت الكهربا بعد الخصم من A، لازم النظام يرجّع المبلغ لـ A.",
+     "exam": "A transfer should either complete or not happen at all.",
+     "examAr": "التحويل يا بيكتمل كله يا ما بيصير أبداً.",
+     "h": "Atomicity of updates",
+     "simple": "كله أو لا شيء."
+    },
+    {
+     "ar": "الوصول المتزامن بدون تنظيم بيسبب تضارب. وصعب تعطي المستخدم جزء من البيانات بس.",
+     "en": "Uncontrolled concurrent access can lead to inconsistencies. It is hard to provide user access to some, but not all, data.",
+     "ex": "اتنين شافوا الرصيد 100، وكل واحد سحب 50 بنفس الوقت. لازم يصير 0، بس ممكن ينكتب 50 غلط.",
+     "exam": "Database systems offer solutions to all the above problems.",
+     "examAr": "أنظمة قواعد البيانات بتحل كل هالمشاكل.",
+     "h": "Concurrent access and security",
+     "simple": "شخصين بيعدلوا نفس الإشي بنفس اللحظة. وكمان مش كل واحد لازم يشوف كل إشي."
+    }
+   ],
+   "src": "w1-1",
+   "title": "Why Databases?",
+   "titleAr": "ليش بنحتاج قواعد البيانات",
+   "id": "db-01-01"
+  },
+  {
+   "added": "2026-12-28",
+   "course": "db",
+   "day": 1,
+   "points": [
+    {
+     "ar": "مجموعة أدوات لوصف البيانات وعلاقاتها ومعناها وقيودها.",
+     "en": "A collection of tools for describing data, data relationships, data semantics and data constraints.",
+     "ex": "الأنواع: Relational، و Entity-Relationship (للتصميم)، و Object-based، و Semi-structured (XML). والقديمة: Network و Hierarchical.",
+     "exam": "The E-R model is mainly used for database design.",
+     "examAr": "نموذج ER بنستخدمه أساساً لتصميم قاعدة البيانات.",
+     "h": "Data models",
+     "simple": "زي مخطط البيت قبل ما تبنيه."
+    },
+    {
+     "ar": "كل البيانات مخزّنة بجداول.",
+     "en": "All the data is stored in various tables.",
+     "ex": "جدول instructor: كل صف مدرس، وكل عمود معلومة عنه.",
+     "exam": "Ted Codd defined the relational model.",
+     "examAr": "Ted Codd هو اللي عرّف النموذج العلائقي.",
+     "h": "Relational model",
+     "simple": "الجدول فيه صفوف (rows) وأعمدة (columns).",
+     "table": {
+      "head": [
+       "ID",
+       "name",
+       "dept_name",
+       "salary"
+      ],
+      "rows": [
+       "22222|Einstein|Physics|95000",
+       "12121|Wu|Finance|90000"
+      ]
+     }
+    },
+    {
+     "ar": "المستوى الفيزيائي، المستوى المنطقي، ومستوى العرض.",
+     "en": "Physical level, logical level, view level.",
+     "ex": "موظف التسجيل بيشوف اسم الدكتور بدون راتبه. هاد view.",
+     "h": "Levels of abstraction",
+     "simple": "Physical: كيف البيانات مخزّنة. Logical: شو الجداول والأعمدة. View: شو بيشوف كل مستخدم."
+    },
+    {
+     "ar": "المخطط المنطقي: تصميم قاعدة البيانات. المخطط الفيزيائي: طريقة التخزين. الـ instance: المحتوى الموجود بلحظة معينة.",
+     "en": "Logical schema: the overall logical structure of the database. Physical schema: the overall physical structure. Instance: the actual content of the database at a particular point in time.",
+     "ex": "int x هو الـ schema، و x = 5 هو الـ instance. ضفت طالب جديد؟ تغيّر الـ instance بس.",
+     "exam": "An instance is the actual content of the database at a particular point in time.",
+     "examAr": "الـ instance هو المحتوى الفعلي بلحظة معينة.",
+     "h": "Schema vs. instance",
+     "simple": "الـ schema زي نوع المتغير، والـ instance زي قيمته.",
+     "warn": "لا تترجم instance لـ «عينة». هي كل المحتوى الموجود هلأ."
+    },
+    {
+     "ar": "القدرة على تغيير المخطط الفيزيائي بدون تغيير المنطقي.",
+     "en": "The ability to modify the physical schema without changing the logical schema.",
+     "ex": "نقلت البيانات من HDD لـ SSD، وجداولك ما تغيّرت.",
+     "exam": "Applications depend on the logical schema.",
+     "examAr": "البرامج بتعتمد على المخطط المنطقي.",
+     "h": "Physical data independence",
+     "simple": "بتغيّر طريقة التخزين، والبرامج بتضل شغّالة."
+    }
+   ],
+   "src": "w1-1",
+   "title": "Data Models and Schemas",
+   "titleAr": "نماذج البيانات والمخططات",
+   "id": "db-01-02"
+  },
+  {
+   "added": "2026-12-28",
+   "course": "db",
+   "day": 1,
+   "points": [
+    {
+     "ar": "لغة لتعريف شكل قاعدة البيانات. الناتج بينحفظ بقاموس البيانات.",
+     "code": "create table instructor (\n  ID char(5),\n  name varchar(20),\n  dept_name varchar(20),\n  salary numeric(8,2))",
+     "en": "Specification notation for defining the database schema. The DDL compiler generates a set of table templates stored in a data dictionary.",
+     "ex": "إنشاء جدول المدرسين:",
+     "exam": "DDL is used to define the database schema.",
+     "examAr": "DDL بنعرّف فيها شكل قاعدة البيانات.",
+     "h": "DDL: Data Definition Language",
+     "simple": "DDL بتبني الرفوف قبل ما تحط الكتب."
+    },
+    {
+     "ar": "بيحتوي metadata، يعني بيانات عن البيانات: التصميم والقيود والمفاتيح والصلاحيات.",
+     "en": "It contains metadata (data about data): database schema, integrity constraints, primary keys and authorization.",
+     "ex": "اسم الجدول، أنواع الأعمدة، ومين مسموحله يشوف شو.",
+     "exam": "The data dictionary contains metadata.",
+     "examAr": "قاموس البيانات فيه metadata.",
+     "h": "Data dictionary",
+     "simple": "زي بطاقة تعريف لقاعدة البيانات."
+    },
+    {
+     "ar": "لغة للوصول للبيانات وتعديلها. اسمها كمان لغة استعلام.",
+     "en": "Language for accessing and updating the data. DML is also known as query language.",
+     "ex": "Pure: زي Relational Algebra. Commercial: زي SQL.",
+     "exam": "SQL is the most widely used commercial language.",
+     "examAr": "SQL أكتر لغة تجارية مستخدمة.",
+     "h": "DML: Data Manipulation Language",
+     "simple": "DML بتتعامل مع الكتب اللي على الرفوف: بتقرأ وبتضيف وبتعدّل.",
+     "warn": "select و insert و update و delete كلهم DML، مش DDL."
+    },
+    {
+     "ar": "الإجرائية: بتحدد شو بدك وكيف تجيبه. التصريحية: بتحدد شو بدك بس.",
+     "en": "Procedural: the user specifies what data are needed and how to get those data. Declarative: the user specifies what data are needed without specifying how.",
+     "ex": "SQL تصريحية. Relational Algebra إجرائية.",
+     "exam": "Declarative DMLs are usually easier to learn and use.",
+     "examAr": "التصريحية عادة أسهل بالتعلم والاستخدام.",
+     "h": "Procedural vs. declarative DML",
+     "simple": "Declarative: بتطلب بيتزا. Procedural: بتدخل المطبخ وبتشرح كل خطوة.",
+     "warn": "Declarative اسمها كمان non-procedural."
+    },
+    {
+     "ar": "SQL غير إجرائية. الاستعلام بياخد جدول أو أكتر، وبيرجّع دايماً جدول واحد.",
+     "code": "select name\nfrom instructor\nwhere dept_name = 'Comp. Sci.'",
+     "en": "SQL is nonprocedural. A query takes as input several tables (possibly only one) and always returns a single table.",
+     "ex": "أسماء المدرسين بقسم علوم الحاسوب:",
+     "exam": "An SQL query always returns a single table.",
+     "examAr": "استعلام SQL دايماً بيرجّع جدول واحد.",
+     "h": "SQL query language",
+     "simple": "بتعطيه جداول، وبيعطيك جدول واحد فيه الجواب."
+    },
+    {
+     "ar": "SQL ما بتاخد إدخال من المستخدم، ولا بتعرض على الشاشة، ولا بتتواصل عبر الشبكة. فبنكتبها جوا لغة ثانية.",
+     "en": "SQL does not support input from users, output to displays, or communication over the network. Such actions must be written in a host language, such as C/C++, Java or Python, with embedded SQL queries.",
+     "ex": "برنامج Java بيبعت SQL لقاعدة البيانات عن طريق JDBC. وفي كمان ODBC.",
+     "exam": "SQL is embedded in a host language such as Java or Python.",
+     "examAr": "SQL بتنكتب جوا لغة مضيفة زي Java أو Python.",
+     "h": "Database access from application programs",
+     "simple": "SQL محرك السيارة، و Java هي السيارة نفسها."
+    }
+   ],
+   "src": "w1-1",
+   "title": "DDL, DML and SQL",
+   "titleAr": "لغات قاعدة البيانات",
+   "id": "db-01-03"
+  },
+  {
+   "added": "2026-12-28",
+   "course": "db",
+   "day": 1,
+   "points": [
+    {
+     "ar": "التصميم المنطقي: شو الجداول. التصميم الفيزيائي: كيف بتتخزن.",
+     "en": "Logical design: deciding on the database schema. Physical design: deciding on the physical layout of the database.",
+     "ex": "هل نسجل رقم تلفون الزبون؟ (business). بأي جدول نحطه؟ (computer science).",
+     "exam": "Logical design requires finding a good collection of relation schemas.",
+     "examAr": "التصميم المنطقي بده نلاقي مجموعة جداول منيحة.",
+     "h": "Database design",
+     "simple": "Business decision: شو المعلومات اللي بنسجلها؟ Computer science decision: كيف نوزعها على الجداول؟"
+    },
+    {
+     "ar": "الوسيط بين البيانات المخزّنة وبين البرامج والاستعلامات.",
+     "en": "Provides the interface between the low-level data stored in the database and the application programs and queries.",
+     "ex": "أجزاؤه: authorization and integrity manager، و transaction manager، و file manager، و buffer manager. وعنده: data files و data dictionary و indices.",
+     "exam": "Indices can provide fast access to data items.",
+     "examAr": "الفهارس بتوصلنا للبيانات بسرعة.",
+     "h": "Storage manager",
+     "simple": "زي أمين المستودع: بيجيب وبيخزّن."
+    },
+    {
+     "ar": "مفسّر DDL، ومترجم DML، ومحرك التنفيذ.",
+     "en": "DDL interpreter, DML compiler, query evaluation engine.",
+     "ex": "خطوات الاستعلام بالترتيب:\n1. Parsing and translation\n2. Optimization\n3. Evaluation",
+     "exam": "The DML compiler performs query optimization.",
+     "examAr": "مترجم DML هو اللي بيعمل تحسين الاستعلام.",
+     "h": "Query processor",
+     "simple": "DDL interpreter بيسجل التعريفات. DML compiler بيترجم وبيختار أرخص خطة. Evaluation engine بينفّذ.",
+     "warn": "مين بيعمل optimization؟ الـ DML compiler، مش الـ evaluation engine."
+    },
+    {
+     "ar": "المعاملة: مجموعة عمليات بتعمل وظيفة وحدة. وهالجزء بيحافظ على صحة البيانات رغم الأعطال.",
+     "en": "A transaction is a collection of operations that performs a single logical function. The component keeps the database consistent despite system and transaction failures.",
+     "ex": "Concurrency-control manager بينظّم المعاملات اللي بتشتغل بنفس الوقت.",
+     "exam": "A transaction performs a single logical function.",
+     "examAr": "المعاملة بتعمل وظيفة منطقية وحدة.",
+     "h": "Transaction management",
+     "simple": "بيضمن إن العطل ما يخرب البيانات."
+    },
+    {
+     "ar": "مركزية، زبون وخادم، متوازية، وموزعة.",
+     "en": "Centralized, client-server, parallel (shared memory, shared disk, shared nothing), distributed databases.",
+     "ex": "بنك إله فروع بأكتر من دولة.",
+     "h": "Database architecture",
+     "simple": "Distributed: البيانات موزعة على أماكن جغرافية مختلفة."
+    },
+    {
+     "ar": "طبقتين: التطبيق على جهاز الزبون وبيحكي مع القاعدة مباشرة. 3 طبقات: الزبون بيحكي مع application server، وهو بيحكي مع القاعدة.",
+     "en": "Two-tier: the application resides at the client machine and invokes database functionality at the server. Three-tier: the client is a front end and does not contain any direct database calls; it communicates with an application server.",
+     "ex": "موقع البنك من المتصفح هو 3-tier.",
+     "exam": "In three-tier, the client communicates with an application server.",
+     "examAr": "بـ 3 طبقات، الزبون بيتواصل مع خادم التطبيق.",
+     "h": "Two-tier vs. three-tier",
+     "simple": "2-tier: زبون ← قاعدة. 3-tier: زبون ← خادم تطبيق ← قاعدة.",
+     "warn": "بـ 3-tier الزبون ما بيحكي مع قاعدة البيانات مباشرة أبداً."
+    },
+    {
+     "ar": "عاديين، مبرمجي تطبيقات، متقدمين، ومتخصصين.",
+     "en": "Naive users, application programmers, sophisticated users, specialized users.",
+     "ex": "الكاشير naive user، ومحلل البيانات sophisticated user.",
+     "h": "Database users",
+     "simple": "Naive: بيستخدم برنامج جاهز. Programmer: بيكتب البرنامج. Sophisticated: بيكتب استعلامات بدون برنامج. Specialized: بيعمل تطبيقات خاصة زي CAD."
+    },
+    {
+     "ar": "الشخص اللي عنده التحكم المركزي بالنظام.",
+     "en": "A person who has central control over the system.",
+     "ex": "شغله: schema definition، وتحديد طريقة التخزين، وتعديل التصميم، وإعطاء الصلاحيات، والصيانة: backup ومساحة القرص ومراقبة الأداء.",
+     "exam": "The DBA grants authorization for data access.",
+     "examAr": "الـ DBA بيعطي صلاحيات الوصول للبيانات.",
+     "h": "Database administrator (DBA)",
+     "simple": "مدير قاعدة البيانات."
+    },
+    {
+     "ar": "أشرطة ثم أقراص ثم النموذج العلائقي ثم SQL معيار ثم الويب ثم NoSQL ثم رجعت SQL.",
+     "en": "1950s–60s: magnetic tapes (sequential access) and punched cards. Late 1960s–70s: hard disks (direct access), relational model by Ted Codd, first Oracle. 1980s: SQL becomes the industrial standard. 1990s: data warehouses and Web commerce. 2000s: big data and NoSQL. 2010s: SQL reloaded.",
+     "exam": "SQL became the industrial standard in the 1980s.",
+     "examAr": "SQL صارت المعيار بالثمانينات.",
+     "h": "History of database systems",
+     "simple": "من شريط كاسيت لازم تلفّه، لقرص بتوصل فيه لأي مكان مباشرة.",
+     "warn": "Tapes: sequential access. Hard disks: direct access."
+    }
+   ],
+   "src": "w1-1",
+   "title": "Database Engine and Users",
+   "titleAr": "محرك قاعدة البيانات والمستخدمين",
+   "id": "db-01-04"
+  }
+ ],
+ "items": [
+  {
+   "a": "Redundancy: نفس المعلومة مكررة بأكتر من مكان.\nInconsistency: النسخ المكررة صارت مختلفة عن بعض.",
+   "added": "2026-12-28",
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "en": "Redundancy can lead to inconsistency.",
+   "kind": "key",
+   "q": "شو الفرق بين redundancy و inconsistency؟",
+   "type": "focus",
+   "id": "db-01-f01"
+  },
+  {
+   "a": "التكرار والتضارب، صعوبة الوصول، عزل البيانات، مشاكل القيود، Atomicity، الوصول المتزامن، والأمان.",
+   "added": "2026-12-28",
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "en": "Redundancy and inconsistency, difficulty in accessing data, data isolation, integrity, atomicity, concurrent access, security.",
+   "kind": "key",
+   "q": "عدّد مشاكل أنظمة الملفات (file systems).",
+   "type": "focus",
+   "id": "db-01-f02"
+  },
+  {
+   "a": "العملية يا بتكتمل كلها يا ما بتصير أبداً. مثال: تحويل مصاري بين حسابين.",
+   "added": "2026-12-28",
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "en": "It should either complete or not happen at all.",
+   "kind": "key",
+   "q": "شو يعني Atomicity؟ أعطي مثال.",
+   "type": "focus",
+   "id": "db-01-f03"
+  },
+  {
+   "a": "Schema: التصميم، زي نوع المتغير.\nInstance: المحتوى الموجود بلحظة معينة، زي قيمة المتغير.",
+   "added": "2026-12-28",
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "en": "Instance: the actual content of the database at a particular point in time.",
+   "kind": "key",
+   "q": "شو الفرق بين schema و instance؟",
+   "type": "focus",
+   "id": "db-01-f04"
+  },
+  {
+   "a": "نغيّر طريقة التخزين بدون ما نغيّر المخطط المنطقي.",
+   "added": "2026-12-28",
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "en": "The ability to modify the physical schema without changing the logical schema.",
+   "kind": "key",
+   "q": "شو يعني physical data independence؟",
+   "type": "focus",
+   "id": "db-01-f05"
+  },
+  {
+   "a": "Physical: كيف مخزّنة. Logical: شو الجداول. View: شو بيشوف المستخدم.",
+   "added": "2026-12-28",
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "en": "Physical, logical and view level.",
+   "kind": "key",
+   "q": "شو المستويات الثلاثة للـ abstraction؟",
+   "type": "focus",
+   "id": "db-01-f06"
+  },
+  {
+   "a": "DDL بتبني شكل الجداول (create table). DML بتقرأ وبتعدّل البيانات (select, insert, update, delete).",
+   "added": "2026-12-28",
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "en": "DDL defines the schema. DML accesses and updates the data.",
+   "kind": "key",
+   "q": "شو الفرق بين DDL و DML؟",
+   "type": "focus",
+   "id": "db-01-f07"
+  },
+  {
+   "a": "Procedural: شو بدك وكيف تجيبه.\nDeclarative: شو بدك بس، زي SQL.",
+   "added": "2026-12-28",
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "en": "Declarative: what data are needed without specifying how to get them.",
+   "kind": "key",
+   "q": "شو الفرق بين procedural و declarative؟",
+   "type": "focus",
+   "id": "db-01-f08"
+  },
+  {
+   "a": "جدول واحد، حتى لو أخد أكتر من جدول.",
+   "added": "2026-12-28",
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "en": "It always returns a single table.",
+   "kind": "key",
+   "q": "شو بيرجّع استعلام SQL دايماً؟",
+   "type": "focus",
+   "id": "db-01-f09"
+  },
+  {
+   "a": "الـ DML compiler. يعني بيختار خطة التنفيذ الأقل تكلفة.",
+   "added": "2026-12-28",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "The DML compiler picks the lowest cost evaluation plan.",
+   "kind": "key",
+   "q": "مين بيعمل query optimization؟ وشو يعني؟",
+   "type": "focus",
+   "id": "db-01-f10"
+  },
+  {
+   "a": "1. ترجمة\n2. تحسين\n3. تنفيذ",
+   "added": "2026-12-28",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "Parsing and translation, optimization, evaluation.",
+   "kind": "key",
+   "q": "شو خطوات معالجة الاستعلام بالترتيب؟",
+   "type": "focus",
+   "id": "db-01-f11"
+  },
+  {
+   "a": "Two-tier: الزبون بيحكي مع قاعدة البيانات مباشرة.\nThree-tier: الزبون بيحكي مع application server، وهو بيحكي مع القاعدة.",
+   "added": "2026-12-28",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "In three-tier, the client does not contain any direct database calls.",
+   "kind": "key",
+   "q": "شو الفرق بين two-tier و three-tier؟",
+   "type": "focus",
+   "id": "db-01-f12"
+  },
+  {
+   "a": "تعريف الـ schema، إعطاء الصلاحيات، والنسخ الاحتياطي.",
+   "added": "2026-12-28",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "Schema definition, granting of authorization, periodically backing up the database.",
+   "kind": "key",
+   "q": "عدّد 3 مهام للـ DBA.",
+   "type": "focus",
+   "id": "db-01-f13"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 1,
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Data isolation",
+    "Data inconsistency",
+    "Atomicity",
+    "Security problem"
+   ],
+   "q": "The same phone number is saved in two files, but it was updated in only one of them. What is this problem called?",
+   "qAr": "رقم التلفون مخزّن بملفين، بس تعدّل بواحد منهم. شو اسم المشكلة؟",
+   "topic": "Purpose of Database Systems",
+   "type": "quiz",
+   "why": "التكرار لحاله اسمه redundancy. لما النسخ تصير مختلفة عن بعض بصير inconsistency.",
+   "id": "db-01-q01"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 2,
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Physical data independence",
+    "Redundancy",
+    "Atomicity",
+    "Data isolation"
+   ],
+   "q": "A money transfer stops after withdrawing from account A and before adding to account B. Which property is broken?",
+   "qAr": "تحويل وقف بعد الخصم من A وقبل الإضافة لـ B. شو الخاصية اللي انكسرت؟",
+   "topic": "Purpose of Database Systems",
+   "type": "quiz",
+   "why": "Atomicity يعني العملية بتخلص كاملة أو ما بتصير أبداً.",
+   "id": "db-01-q02"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 1,
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Physical schema",
+    "Instance",
+    "Data model",
+    "Logical schema"
+   ],
+   "q": "The actual content of the database at a particular point in time is called:",
+   "qAr": "المحتوى الفعلي لقاعدة البيانات بلحظة معينة اسمه:",
+   "topic": "Instances and Schemas",
+   "type": "quiz",
+   "why": "الـ instance بيتغير مع البيانات، زي قيمة المتغير. الـ schema هو التصميم.",
+   "id": "db-01-q03"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 2,
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "An output message",
+    "The value of a variable",
+    "The type of a variable",
+    "A loop"
+   ],
+   "q": "The logical schema is analogous to which of the following in a program?",
+   "qAr": "الـ logical schema بيشبه شو بالبرمجة؟",
+   "topic": "Instances and Schemas",
+   "type": "quiz",
+   "why": "الـ schema زي نوع المتغير، والـ instance زي قيمته.",
+   "id": "db-01-q04"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 0,
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Modify the physical schema without changing the logical schema",
+    "Modify the logical schema without changing the data",
+    "Delete the data dictionary",
+    "Write SQL without tables"
+   ],
+   "q": "Physical data independence is the ability to:",
+   "qAr": "استقلالية البيانات الفيزيائية يعني القدرة على:",
+   "topic": "Physical Data Independence",
+   "type": "quiz",
+   "why": "بنغيّر طريقة التخزين، والجداول والبرامج بتضل زي ما هي.",
+   "id": "db-01-q05"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 3,
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "update instructor set salary = 0",
+    "delete from instructor",
+    "select name from instructor",
+    "create table instructor (ID char(5))"
+   ],
+   "q": "Which statement is written in DDL?",
+   "qAr": "أي جملة مكتوبة بـ DDL؟",
+   "topic": "Data Languages",
+   "type": "quiz",
+   "why": "create table بتبني الشكل فهي DDL. الباقي بيتعامل مع البيانات فهو DML.",
+   "id": "db-01-q06"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 2,
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Hierarchical",
+    "Procedural",
+    "Declarative",
+    "Physical"
+   ],
+   "q": "A DML in which the user says what data are needed without saying how to get them is:",
+   "qAr": "DML بتحدد فيها شو بدك بدون كيف تجيبه:",
+   "topic": "Data Languages",
+   "type": "quiz",
+   "why": "Declarative، واسمها كمان non-procedural. و SQL منها.",
+   "id": "db-01-q07"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 0,
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Metadata",
+    "User passwords only",
+    "Only backup copies",
+    "Query results"
+   ],
+   "q": "The data dictionary contains:",
+   "qAr": "قاموس البيانات بيحتوي على:",
+   "topic": "Data Languages",
+   "type": "quiz",
+   "why": "metadata يعني بيانات عن البيانات: الـ schema والقيود والصلاحيات.",
+   "id": "db-01-q08"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 3,
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "A single value",
+    "A file",
+    "Several tables",
+    "A single table"
+   ],
+   "q": "An SQL query always returns:",
+   "qAr": "استعلام SQL دايماً بيرجّع:",
+   "topic": "SQL Query Language",
+   "type": "quiz",
+   "why": "بياخد جدول أو أكتر، وبيرجّع جدول واحد دايماً.",
+   "id": "db-01-q09"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 3,
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Java replaces the database",
+    "SQL is slower than Java",
+    "SQL cannot read tables",
+    "SQL does not support user input or output to displays"
+   ],
+   "q": "Why is SQL usually embedded in a language such as Java or Python?",
+   "qAr": "ليش بنكتب SQL جوا لغة زي Java أو Python؟",
+   "topic": "Database Access",
+   "type": "quiz",
+   "why": "SQL ما بتاخد إدخال من المستخدم، ولا بتعرض على الشاشة، ولا بتتواصل عبر الشبكة.",
+   "id": "db-01-q10"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 0,
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "DML compiler",
+    "File manager",
+    "Buffer manager",
+    "DDL interpreter"
+   ],
+   "q": "Which component performs query optimization?",
+   "qAr": "مين بيعمل تحسين الاستعلام (query optimization)؟",
+   "topic": "Query Processor",
+   "type": "quiz",
+   "why": "الـ DML compiler بيختار أقل خطة تكلفة. هاد جواب سؤال النوت بوك الثاني.",
+   "id": "db-01-q11"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 0,
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Parsing and translation, optimization, evaluation",
+    "Parsing, evaluation, optimization",
+    "Evaluation, optimization, parsing",
+    "Optimization, parsing, evaluation"
+   ],
+   "q": "What is the correct order of query processing?",
+   "qAr": "شو الترتيب الصح لمعالجة الاستعلام؟",
+   "topic": "Query Processor",
+   "type": "quiz",
+   "why": "ترجمة، بعدها اختيار أحسن خطة، بعدها تنفيذ.",
+   "id": "db-01-q12"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 0,
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "The application server",
+    "The DBA",
+    "The database system",
+    "The storage manager"
+   ],
+   "q": "In a three-tier architecture, the client communicates directly with:",
+   "qAr": "بمعمارية 3 طبقات، الزبون بيتواصل مباشرة مع:",
+   "topic": "Database Architecture",
+   "type": "quiz",
+   "why": "الزبون ما فيه أي استدعاء مباشر لقاعدة البيانات. الـ application server هو اللي بيحكي معها.",
+   "id": "db-01-q13"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 3,
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Designing web pages",
+    "Using a ready-made program only",
+    "Buying products online",
+    "Granting authorization for data access"
+   ],
+   "q": "Which task belongs to the DBA?",
+   "qAr": "أي مهمة من شغل الـ DBA؟",
+   "topic": "Database Users",
+   "type": "quiz",
+   "why": "من مهامه: تعريف الـ schema، إعطاء الصلاحيات، والنسخ الاحتياطي.",
+   "id": "db-01-q14"
+  },
+  {
+   "added": "2026-12-28",
+   "answer": 2,
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "options": [
+    "Alan Turing",
+    "Michael Stonebraker",
+    "Ted Codd",
+    "Silberschatz"
+   ],
+   "q": "Who defined the relational data model?",
+   "qAr": "مين عرّف النموذج العلائقي؟",
+   "topic": "History of Database Systems",
+   "type": "quiz",
+   "why": "Ted Codd، وأخد عليه جائزة Turing.",
+   "id": "db-01-q15"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "نظام إدارة قواعد البيانات",
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "en": "Database System (DBMS)",
+   "ex": "الجامعة: التسجيل والعلامات. البنك: الحسابات والتحويلات.",
+   "say": "",
+   "simple": "برنامج بيخزّن البيانات وبيرتبها وبيخلي أكتر من شخص يستخدمها سوا.",
+   "topic": "Database Applications",
+   "type": "term",
+   "id": "db-01-t01"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "تكرار البيانات",
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "en": "Data redundancy",
+   "ex": "رقم الزبون مكتوب بملف المبيعات وبملف المحاسبة.",
+   "say": "The same information is duplicated in different files.",
+   "simple": "نفس المعلومة مخزّنة بأكتر من ملف.",
+   "topic": "Purpose of Database Systems",
+   "type": "term",
+   "id": "db-01-t02"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "تضارب البيانات",
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "en": "Data inconsistency",
+   "ex": "غيّرت رقم الزبون بملف ونسيت الثاني.",
+   "say": "Different copies of the same data do not agree.",
+   "simple": "النسخ المكررة صارت مش متطابقة مع بعض.",
+   "topic": "Purpose of Database Systems",
+   "type": "term",
+   "id": "db-01-t03"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "الذرية (كله أو لا شيء)",
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "en": "Atomicity",
+   "ex": "تحويل مصاري: ما بينفع ينخصم من حساب وما يوصل للثاني.",
+   "say": "A transfer should either complete or not happen at all.",
+   "simple": "العملية يا بتخلص كاملة يا ما بتصير أبداً.",
+   "topic": "Purpose of Database Systems",
+   "type": "term",
+   "id": "db-01-t04"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "الوصول المتزامن",
+   "block": "db-01-01",
+   "course": "db",
+   "day": 1,
+   "en": "Concurrent access",
+   "ex": "اتنين بيسحبوا 50 من رصيد 100 بنفس اللحظة.",
+   "say": "Uncontrolled concurrent access can lead to inconsistencies.",
+   "simple": "أكتر من مستخدم بيشتغل على نفس البيانات بنفس الوقت. بدون تنظيم بيصير غلط.",
+   "topic": "Purpose of Database Systems",
+   "type": "term",
+   "id": "db-01-t05"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "نموذج البيانات",
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "en": "Data model",
+   "ex": "Relational و Entity-Relationship و Object-based و XML.",
+   "say": "A collection of tools for describing data, relationships, semantics and constraints.",
+   "simple": "أدوات بنوصف فيها البيانات وعلاقاتها ومعناها وقيودها.",
+   "topic": "Data Models",
+   "type": "term",
+   "id": "db-01-t06"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "النموذج العلائقي",
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "en": "Relational model",
+   "ex": "صاحب الفكرة Ted Codd.",
+   "say": "All the data is stored in various tables.",
+   "simple": "كل البيانات مخزّنة بجداول: صفوف وأعمدة.",
+   "topic": "Relational Model",
+   "type": "term",
+   "id": "db-01-t07"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "المخطط المنطقي",
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "en": "Logical schema",
+   "ex": "زي نوع المتغير بالبرمجة: int x",
+   "say": "The overall logical structure of the database.",
+   "simple": "تصميم قاعدة البيانات كلها: شو الجداول وشو أعمدتها.",
+   "topic": "Instances and Schemas",
+   "type": "term",
+   "id": "db-01-t08"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "المخطط الفيزيائي",
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "en": "Physical schema",
+   "ex": "ترتيب الملفات على القرص.",
+   "say": "The overall physical structure of the database.",
+   "simple": "كيف البيانات مخزّنة فعلياً عالجهاز.",
+   "topic": "Instances and Schemas",
+   "type": "term",
+   "id": "db-01-t09"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "محتوى قاعدة البيانات بلحظة معينة",
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "en": "Instance",
+   "ex": "زي قيمة المتغير: x = 5",
+   "say": "The actual content of the database at a particular point in time.",
+   "simple": "البيانات الموجودة هلأ. بتتغير كل ما ضفت أو حذفت، والـ schema بيضل زي ما هو.",
+   "topic": "Instances and Schemas",
+   "type": "term",
+   "id": "db-01-t10"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "استقلالية البيانات الفيزيائية",
+   "block": "db-01-02",
+   "course": "db",
+   "day": 1,
+   "en": "Physical data independence",
+   "ex": "نقلت التخزين من HDD لـ SSD والبرامج ضلت شغّالة.",
+   "say": "The ability to modify the physical schema without changing the logical schema.",
+   "simple": "بتقدر تغيّر طريقة التخزين بدون ما تغيّر الجداول والبرامج.",
+   "topic": "Physical Data Independence",
+   "type": "term",
+   "id": "db-01-t11"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "لغة تعريف البيانات",
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "en": "DDL (Data Definition Language)",
+   "ex": "create table instructor (...)",
+   "say": "DDL defines the database schema.",
+   "simple": "بتبني شكل الجداول.",
+   "topic": "Data Languages",
+   "type": "term",
+   "id": "db-01-t12"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "لغة معالجة البيانات",
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "en": "DML (Data Manipulation Language)",
+   "ex": "select و insert و update و delete",
+   "say": "DML is used for accessing and updating the data.",
+   "simple": "بتقرأ البيانات وبتعدّل عليها. اسمها كمان query language.",
+   "topic": "Data Languages",
+   "type": "term",
+   "id": "db-01-t13"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "قاموس البيانات",
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "en": "Data dictionary",
+   "ex": "أسماء الجداول، المفاتيح، ومين مسموحله يشوف شو.",
+   "say": "The data dictionary contains metadata: data about data.",
+   "simple": "مكان بيخزّن معلومات عن البيانات نفسها (metadata).",
+   "topic": "Data Languages",
+   "type": "term",
+   "id": "db-01-t14"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "DML إجرائية",
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "en": "Procedural DML",
+   "ex": "زي ما تعطي السواق العنوان وكل لفة بالطريق.",
+   "say": "The user specifies what data are needed and how to get them.",
+   "simple": "بتحدد شو بدك وكيف تجيبه.",
+   "topic": "Data Languages",
+   "type": "term",
+   "id": "db-01-t15"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "DML تصريحية (non-procedural)",
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "en": "Declarative DML",
+   "ex": "SQL من هالنوع. زي ما تعطي السواق العنوان بس.",
+   "say": "The user specifies what data are needed without how to get them.",
+   "simple": "بتحدد شو بدك بس، والنظام بيقرر كيف. أسهل بالتعلم.",
+   "topic": "Data Languages",
+   "type": "term",
+   "id": "db-01-t16"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "اللغة المضيفة",
+   "block": "db-01-03",
+   "course": "db",
+   "day": 1,
+   "en": "Host language",
+   "ex": "برنامج Java بيتصل بالقاعدة عن طريق JDBC.",
+   "say": "SQL is embedded in a host language such as Java or Python.",
+   "simple": "لغة زي Java أو Python بنكتب جواها أوامر SQL، لأن SQL ما بتاخد إدخال من المستخدم ولا بتعرض على الشاشة.",
+   "topic": "Database Access",
+   "type": "term",
+   "id": "db-01-t17"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "مدير التخزين",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "Storage manager",
+   "ex": "جواه: Authorization and integrity، Transaction، File، Buffer manager.",
+   "say": "It provides the interface between the stored data and the application programs and queries.",
+   "simple": "الوسيط بين البيانات المخزّنة وبين البرامج والاستعلامات.",
+   "topic": "Database Engine",
+   "type": "term",
+   "id": "db-01-t18"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "الفهرس",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "Index",
+   "ex": "زي فهرس آخر الكتاب.",
+   "say": "Indices provide fast access to data items.",
+   "simple": "بيوصلك للمعلومة بسرعة بدل ما تدوّر بكل البيانات.",
+   "topic": "Database Engine",
+   "type": "term",
+   "id": "db-01-t19"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "تحسين الاستعلام",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "Query optimization",
+   "ex": "زي Google Maps لما يختار أقصر طريق.",
+   "say": "The DML compiler picks the lowest cost evaluation plan.",
+   "simple": "اختيار أرخص طريقة لتنفيذ الاستعلام. بيعملها الـ DML compiler.",
+   "topic": "Query Processor",
+   "type": "term",
+   "id": "db-01-t20"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "معاملة",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "Transaction",
+   "ex": "تحويل مصاري: خصم من حساب + إضافة للثاني.",
+   "say": "A collection of operations that performs a single logical function.",
+   "simple": "مجموعة عمليات بتعمل وظيفة وحدة.",
+   "topic": "Transaction Management",
+   "type": "term",
+   "id": "db-01-t21"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "معمارية من طبقتين",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "Two-tier architecture",
+   "ex": "برنامج مبيعات منزّل عالكمبيوتر.",
+   "say": "The application resides at the client machine.",
+   "simple": "التطبيق على جهاز الزبون وبيحكي مع قاعدة البيانات مباشرة.",
+   "topic": "Database Architecture",
+   "type": "term",
+   "id": "db-01-t22"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "معمارية من 3 طبقات",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "Three-tier architecture",
+   "ex": "موقع البنك من المتصفح.",
+   "say": "The client does not contain any direct database calls.",
+   "simple": "الزبون بيحكي مع application server، وهو بيحكي مع قاعدة البيانات.",
+   "topic": "Database Architecture",
+   "type": "term",
+   "id": "db-01-t23"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "مستخدمين عاديين",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "Naive users",
+   "ex": "موظف كاشير.",
+   "say": "They invoke application programs that have been written previously.",
+   "simple": "بيستخدموا برامج جاهزة بس.",
+   "topic": "Database Users",
+   "type": "term",
+   "id": "db-01-t24"
+  },
+  {
+   "added": "2026-12-28",
+   "ar": "مدير قاعدة البيانات",
+   "block": "db-01-04",
+   "course": "db",
+   "day": 1,
+   "en": "DBA (Database Administrator)",
+   "ex": "بيعطي موظف صلاحية يشوف جدول معين.",
+   "say": "A person who has central control over the system.",
+   "simple": "الشخص اللي بيتحكم بالنظام كله: التصميم والصلاحيات والنسخ الاحتياطي.",
+   "topic": "Database Users",
+   "type": "term",
+   "id": "db-01-t25"
+  }
+ ]
+}
